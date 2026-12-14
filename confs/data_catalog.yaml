@@ -1,0 +1,20 @@
+# Catalogue des données : source unique de vérité pour les chemins
+# et les paramètres de base du jeu de données.
+# Ne JAMAIS mettre de secrets ici (utiliser des variables d'environnement).
+datasets:
+  adult:
+    name: census_adult
+    source_url: https://archive.ics.uci.edu/dataset/20/census+income
+    raw_path: data/raw/census.csv
+    processed_path: data/processed/adult_cleaned.parquet
+    delta_path: data/processed/salaries_delta
+    target_column: salary
+    positive_label: ">50k"
+    test_size: 0.20
+    random_seed: 42
+
+training:
+  cv_folds: 5
+  experiment_name: salaries-prediction
+  registered_model_name: salaries-classifier
+  model_alias: staging
