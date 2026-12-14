@@ -223,3 +223,10 @@ __marimo__/
 .streamlit/secrets.toml
 env/local.env
 !env/
+
+# --- TP MLOps lab 2 ---
+# data/raw est versionné ; data/processed est recréé par le pipeline (et versionné par Delta)
+data/processed/
+mlflow.db
+mlruns/
+mlartifacts/

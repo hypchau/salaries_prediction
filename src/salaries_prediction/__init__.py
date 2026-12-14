@@ -1,2 +1,7 @@
+"""Salary prediction (UCI Adult) – TP MLOps."""
+
+
 def main() -> None:
-    print("Hello from salaries-prediction!")
+    from salaries_prediction.scripts import main as pipeline_main
+
+    pipeline_main()

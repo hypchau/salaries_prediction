@@ -1,16 +1,26 @@
 [project]
 name = "salaries-prediction"
 version = "0.1.0"
-description = "Hands-on MLOps Git and GitHub practical"
+description = "Salary classification (UCI Adult) - MLOps lab"
 readme = "README.md"
 authors = [
     { name = "Hypchau", email = "cchaussin75@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "deltalake>=1.7.0",
+    "mlflow>=3.18.0",
+    "omegaconf>=2.4.0",
+    "pandas>=3.1.2",
+    "pandera>=0.36.0",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+    "tabulate>=0.10.0",
+]
 
 [project.scripts]
 salaries-prediction = "salaries_prediction:main"
+salaries-pipeline = "salaries_prediction.scripts:main"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
@@ -20,3 +30,20 @@ build-backend = "uv_build"
 dev = [
     "pre-commit>=4.7.0",
 ]
+notebooks = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "sweetviz>=2.3.3",
+]
+serving = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "uvicorn>=0.56.0",
+]
+test = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
